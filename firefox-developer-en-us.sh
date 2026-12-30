@@ -299,24 +299,44 @@ ln -sf /opt/firefox-developer/firefox /usr/bin/firefox-developer
 echo
 #fim
 
-# Creating the icon shortcut to run Firefox Dev on snApps section (( snApps )) 
+# Clean legacy user desktop entries (if any)
+TARGET_USER="${SUDO_USER:-}"
+if [ -n "$TARGET_USER" ] && [ "$TARGET_USER" != "root" ]; then
+  USER_HOME=$(getent passwd "$TARGET_USER" | cut -d: -f6)
+  [ -n "$USER_HOME" ] && rm -f "${USER_HOME}/.local/share/applications/firefox-developer"*.desktop "${USER_HOME}/.local/share/applications/firefox-dev"*.desktop
+fi
+
+# Creating the icon shortcut to run Firefox Dev on snApps section (( snApps ))
 echo " 🐧 Creating the shortcut icon to run Firefox Dev on Snaps (( snApps )) user section"
 echo
 
 echo -ne ${b_green}
 
 sleep 2
-printf '[Desktop Entry]\nEncoding=UTF-8\nName=Firefox Developer Edition\nComment=Navegador Web\nStartupWMClass=firefox-aurora\nExec=/opt/firefox-developer/firefox %%U\nIcon=/opt/firefox-developer/browser/chrome/icons/default/default128.png\nType=Application\nCategories=Network;WebBrowser;\n' | tee /usr/share/applications/firefox-developer.desktop
+tee /usr/share/applications/firefox-developer.desktop > /dev/null << 'EOF'
+[Desktop Entry]
+Type=Application
+Name=Firefox Developer Edition
+GenericName=Web Browser
+Comment=Web Browser (Developer)
+Exec=/opt/firefox-developer/firefox %U
+Icon=/opt/firefox-developer/browser/chrome/icons/default/default128.png
+Terminal=false
+Categories=Network;WebBrowser;
+StartupWMClass=firefox-dev
+StartupNotify=true
+EOF
+
 chmod 644 /usr/share/applications/firefox-developer.desktop
 if command -v update-desktop-database > /dev/null 2>&1
 then
   update-desktop-database /usr/share/applications > /dev/null 2>&1 || true
 fi
 
-
 echo
 echo -e " ${nc}Succes !"
 echo
+
 #fim
 
 # This command excludes the directory installation

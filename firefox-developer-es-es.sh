@@ -336,6 +336,7 @@ fi
 echo
 echo -e " ${nc}¡Exito !"
 echo
+
 #fim
 
 # Este comando elimina el directorio de instalacion

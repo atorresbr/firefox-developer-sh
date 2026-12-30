@@ -4,11 +4,12 @@
 ## By a.torres <https://www.facebook.com/profile.php?id=100007143210386>
 ## see <https://github.com/atorresbr>
 
-#função usada para enviar mensagem caso o usuário nao esteja usando o comando sudo
+
+#this functio send the error mesage to user if his not use the sudo command
 if [ "$(whoami)" != "root" ]
 then
   echo
-    echo -e " 🔴 use sudo para usar este script "
+    echo -e " 🔴 use sudo to run this script "
   echo
   exit 1
 fi
@@ -24,118 +25,131 @@ green='\033[0;32m'    # Light Green
 red='\033[0;31m'      # Red
 nc='\033[0m'          # No Color
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 #================================================== * 
-# =        Executando os Comandos de Shell           *
+# =         executing the shell commmands             *
 #================================================== *
 
 # Excluindo arquivos do firefox DEv da pasta opt
-echo  -e " 🐧 Excluindo arquivos legados do FIREFOX DEv no diretorio opt "
-echo
-sleep 1
-echo  -e " 🔴${b_green} sudo rm -Rf /opt/firefox-developer* " ${nc} 
-echo
+if compgen -G "/opt/firefox-developer*" > /dev/null
+then
+  echo  -e " 🐧 Deleting legacy Firefox achives on opt directory"
+  echo
+  sleep 1
+  echo  -e " 🔴${b_green} sudo rm -Rf /opt/firefox-developer* " ${nc} 
+  echo
 
-sleep 1
-echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (66%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
-echo -ne '\n'
-sleep 2
+  sleep 1
+  echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (66%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
+  echo -ne '\n'
+  sleep 2
 
-echo
-echo -e " Êxito !"
-echo
+  echo
+  echo -e " Succes !"
+  echo
 
-sleep 2
-sudo rm -Rf /opt/firefox-developer* && \
+  sleep 2
+  rm -Rf /opt/firefox-developer*
 
-echo
+  echo
+fi
 #fim
 
 # Exclui os arquivos do firefov DEv da pasta bin
-echo " 🐧 Excluindo arquivos legados do FIREFOX DEv no diretório bin "
-echo
-sleep 1
-echo  -e " 🔴 ${b_green}sudo rm -Rf /usr/bin/firefox-developer "
-echo
+if [ -e "/usr/bin/firefox-developer" ] || [ -L "/usr/bin/firefox-developer" ]
+then
+  echo " 🐧 Deleting the legacy achives on bin directory "
+  echo
+  sleep 1
+  echo  -e " 🔴 ${b_green}sudo rm -Rf /usr/bin/firefox-developer "
+  echo
 
-sleep 1
-echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (66%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
-echo -ne '\n'
-sleep 2
+  sleep 1
+  echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (66%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
+  echo -ne '\n'
+  sleep 2
 
-echo
-echo -e " Êxito !"
-echo
+  echo
+  echo -e " Succes !"
+  echo
 
-sleep 2
-sudo rm -Rf /usr/bin/firefox-developer && \
+  sleep 2
+  rm -Rf /usr/bin/firefox-developer
 
-echo
+  echo
+fi
 #fim 
 
 # Exclui o icone do Firefox DEv da seção de snaps (( snApps ))
-echo " 🐧 Excluindo icone de atalho do firefox-dev na seção de Snaps "
-echo
-sleep 1
-echo  -e " 🔴 ${b_green}sudo rm -Rf /usr/share/applications/firefox-developer.desktop "
-echo
+if [ -f "/usr/share/applications/firefox-developer.desktop" ]
+then
+  echo " 🐧 Deleting the firefox-dev icon on Snaps section "
+  echo
+  sleep 1
+  echo  -e " 🔴 ${b_green}sudo rm -Rf /usr/share/applications/firefox-developer.desktop "
+  echo
 
-sleep 1
-echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (66%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
-echo -ne '\n'
-sleep 2
+  sleep 1
+  echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (66%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
+  echo -ne '\n'
+  sleep 2
 
-echo
-echo -e " Êxito !"
-echo
+  echo
+  echo -e " Succes !"
+  echo
 
-sleep 2
-sudo rm -Rf /usr/share/applications/firefox-developer.desktop && \
+  sleep 2
+  rm -Rf /usr/share/applications/firefox-developer.desktop
 
-echo
+  echo
+fi
 #fim
 
 # Exclui o diretório antigo com arquivos de uma instalação anterior
-echo " 🐧 excluindo diretório antigo com arquivos de uma instalação anterior "
-echo
-sleep 1
-echo -e " 🔴 ${b_green}sudo rm -Rf installer-firefox-developer* "
-echo
+if compgen -G "${SCRIPT_DIR}/installer-firefox-developer*" > /dev/null
+then
+  echo " 🐧 Deleting old directory with files from a previous installation "
+  echo
+  sleep 1
+  echo -e " 🔴 ${b_green}sudo rm -Rf installer-firefox-developer* "
+  echo
 
-sleep 1
-echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (50%)\r '
-sleep 1
-echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
-echo -ne '\n'
-sleep 2
+  sleep 1
+  echo -ne ${b_green}'🟩🟩🟩🟩🟩    (33%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (50%)\r '
+  sleep 1
+  echo -ne '🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩    (100%)\r ' ${nc}
+  echo -ne '\n'
+  sleep 2
 
-echo
-echo -e " Êxito !"
-echo
- 
-sleep 2
-sudo rm -Rf installer-firefox-developer* && \
+  echo
+  echo -e " Succes !"
+  echo
+   
+  sleep 2
+  rm -Rf "${SCRIPT_DIR}"/installer-firefox-developer*
 
-echo
+  echo
+fi
 #fim
 
 
 # criando uma outra pasta com o atual Firefox DEv
-echo " 🐧 criando diretório para receber o download do Firefox DEv"
+echo " 🐧 Creating directory to receive Firefox DEv download "
 echo
 sleep 1
 echo -e " 🔴 ${b_green}mkdir installer-firefox-developer && cd installer-firefox-developer "
@@ -151,35 +165,44 @@ echo -ne '\n'
 sleep 2
  
 echo
-echo -e " Êxito !"
+echo -e " Succes !"
 echo
 
 
 sleep 2
-mkdir installer-firefox-developer && cd installer-firefox-developer && \
+mkdir -p "${SCRIPT_DIR}/installer-firefox-developer" && cd "${SCRIPT_DIR}/installer-firefox-developer"
 
 echo
 #fim
 
-# fazendo o Donload
-echo " 🐧 iniciando o download do Firefox DEv"
+# fStarting the Firefox Dev achives download
+echo " 🐧 Starting the Firefox Dev achives download"
 echo
 sleep 1
-echo -e " 🔴 ${b_green} https://download.mozilla.org/?product=firefox-devedition-latest-ssl&os=linux64&lang=pt-BR ${nc} -O firefox-dev.tar.xz " 
+echo -e " 🔴 ${b_green} https://download.mozilla.org/?product=firefox-devedition-latest-ssl&os=linux64&lang=en-US ${nc} -O firefox-dev.tar.xz " 
 echo 
 
 
 sleep 2
-wget "https://download.mozilla.org/?product=firefox-devedition-latest-ssl&os=linux64&lang=pt-BR" -O firefox-dev.tar.xz && \
+wget "https://download.mozilla.org/?product=firefox-devedition-latest-ssl&os=linux64&lang=en-US" -O firefox-dev.tar.xz
 
 echo
-echo -e " Êxito !"
+echo -e " Succes !"
+echo
+
+
+
+echo
+#fim
+
+# Extracting the files from the encapsulation
+echo " 🐧 Extracting the files from the encapsulation"
 echo
 
 sleep 1
-echo -ne ${b_green}'👾     (10%%)\r '
+echo -ne ${b_green}'👾     (10%)\r '
 sleep 1
-echo -ne '👾 👾     20%)\r '
+echo -ne '👾 👾     (20%)\r '
 sleep 1
 echo -ne '👾 👾 👾     (30%)\r '
 sleep 1
@@ -199,28 +222,29 @@ sleep 2
 
 echo
 echo
-#fim
+#end
 
-# Extraindo os arquivos
-echo " 🐧 Extraindo os arquivos do encapsulamento "
+#extraction the zip archives
+echo " 🐧 extractiong the zip achives "
 echo
 sleep 1
 echo -e " 🔴 ${b_green} sudo tar -xvf  firefox-dev.tar.xz -C /opt/ " ${nc}
 echo
  
 sleep 2
-sudo tar -xvf  firefox-dev.tar.xz -C /opt/ && \
+rm -Rf /opt/firefox
+tar -xvf firefox-dev.tar.xz -C /opt/
 sleep 1
 
 echo
-echo -e " Êxito !"
+echo -e " Succes !"
 echo
 
 echo
 #fim
 
-# renomeando a pasta dos arquivos de firefox para firefox-dev
-echo " 🐧 renomeando o diretório dos arquivos de firefox para firefox-developer"
+# Renaming the firefox archives directory to firefox-developer
+echo " 🐧 Renaming the firefox archives directory to firefox-developer"
 echo
 sleep 1
 echo -e " 🔴 ${b_green} sudo mv /opt/firefox*/ /opt/firefox-developer "
@@ -236,21 +260,21 @@ echo -ne '\n'
 sleep 2
  
 echo
-echo -e " Êxito !"
+echo -e " Succes !"
 echo
 
 
 
 sleep 2
-sudo mv /opt/firefox*/ /opt/firefox-developer && \
+mv /opt/firefox*/ /opt/firefox-developer
 
 
 
 echo
-#fim
+#end
 
-# Criando atalho do firefox-dev
-echo " 🐧 Criando atalho do firefox-dev 🌀 "
+# Creating the shortcut to run Firefox Dev
+echo " 🐧 Creating the shortcut to run Firefox Dev"
 echo
 sleep 1
 echo -e " 🔴  ${b_green} sudo ln -sf /opt/firefox-developer/firefox /usr/bin/firefox-developer "
@@ -266,32 +290,37 @@ echo -ne '\n'
 sleep 2
  
 echo
-echo -e " Êxito !"
+echo -e " Succes !"
 echo
 
 sleep 2
-sudo ln -sf /opt/firefox-developer/firefox /usr/bin/firefox-developer && \
+ln -sf /opt/firefox-developer/firefox /usr/bin/firefox-developer
 
 echo
 #fim
 
-# Criando novo icone de atalho do firefox-dev na seção de Snaps (( snApps )) 
-echo " 🐧 Criando novo icone de atalho do firefox-dev na seção de Snaps"
+# Creating the icon shortcut to run Firefox Dev on snApps section (( snApps )) 
+echo " 🐧 Creating the shortcut icon to run Firefox Dev on Snaps (( snApps )) user section"
 echo
 
 echo -ne ${b_green}
 
 sleep 2
-echo -e ${b_green} '[Desktop Entry]\n Version=1.0\n Name=Firefox Developer Edition\n StartupWMClass="firefox-aurora", "Firefox Developer Edition"\n GenericName=Web Browser\n Exec=/opt/firefox/firefox\n Terminal=false\n Icon=/opt/firefox/browser/icons/mozicon128.png\n Type=Application\n Categories=Network;WebBrowser;Favorites;\n StartupNotify=true\n Keywords=web;browser;internet;\n Actions=new-window;new-private-window;\n StartupWMClass=Firefox Developer Edition\n MimeType=text/html;text/xml;application/xhtml_xml;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;\n X-Ayatana-Desktop-Shortcuts=NewWindow;NewIncognito' | sudo tee /usr/share/applications/firefox-developer.desktop && \
+printf '[Desktop Entry]\nEncoding=UTF-8\nName=Firefox Developer Edition\nComment=Navegador Web\nStartupWMClass=firefox-aurora\nExec=/opt/firefox-developer/firefox %%U\nIcon=/opt/firefox-developer/browser/chrome/icons/default/default128.png\nType=Application\nCategories=Network;WebBrowser;\n' | tee /usr/share/applications/firefox-developer.desktop
+chmod 644 /usr/share/applications/firefox-developer.desktop
+if command -v update-desktop-database > /dev/null 2>&1
+then
+  update-desktop-database /usr/share/applications > /dev/null 2>&1 || true
+fi
 
 
 echo
-echo -e " ${nc}Êxito !"
+echo -e " ${nc}Succes !"
 echo
 #fim
 
-# Exclui o diretório antigo com arquivos de uma instalação anterior
-echo " 🐧 excluindo diretório de instalação  "
+# This command excludes the directory installation
+echo " 🐧 Excluding the installation directory"
 echo
 sleep 1
 echo -e " 🔴 ${b_green} cd .. && sudo rm -Rf installer-firefox-developer* "
@@ -307,27 +336,25 @@ echo -ne '\n'
 sleep 2
 
 echo
-echo -e " Êxito !"
+echo -e " Succes !"
 echo
  
 sleep 2
 
-cd ..
-sudo rm -Rf installer-firefox-developer* && \
-cd ..
-sudo rm -Rf firefox-developer-sh* && \
+cd "${SCRIPT_DIR}"
+rm -Rf "${SCRIPT_DIR}"/installer-firefox-developer*
 
 echo
 #fim
 
-# printando a mensagem de agradecimento no terminal
+# printing the thanks mensage on the user terminal 
 sleep 2
 
 echo
-echo -e " 🙌 obrigado por usar este script. \n O firefox Dev já se encontra na sua seção de Aplicativos!" 
+echo -e " 🙌  Thanks to use this script. \n To run te Firefox Dev, just go to snApp's section and click on the Firefox Dev Icon" 
 echo
 sleep 1
-echo -e " 😘 Compartilhe esse script ❗" && \
+echo -e " 😘 Share this script ❗"
 
 echo -ne '\n'
 
@@ -348,6 +375,7 @@ echo
 ###################################
 #       choose you collor         #
 ###################################
+
 
 # Reset / no collor 
 #Color_Off='\033[0m'       # Text Reset
